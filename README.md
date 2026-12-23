@@ -91,4 +91,4 @@ wazuh-soc-home-lab/
 ## 👤 Author
 **John Reyl Andoy**  
 Aspiring SOC Tier 1 Analyst | B.S. Computer Science | Google Cybersecurity Certified  
-[LinkedIn](https://inkedin.com/in/johnreylandoy/) • [GitHub](https://github.com/lancezealot)
+[LinkedIn] : (https://linkedin.com/in/johnreylandoy/) • [GitHub] : (https://github.com/lancezealot)
