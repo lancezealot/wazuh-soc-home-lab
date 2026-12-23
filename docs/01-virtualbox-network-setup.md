@@ -84,7 +84,7 @@ Power off each VM (`wazuh-server`, `win10-endpoint`, `ubuntu-endpoint`, `kali-at
 
 ### 2. Windows 10 (`win10-endpoint`)
 1. Open **Control Panel** -> **Network and Internet** -> **Network and Sharing Center** -> **Change adapter settings**.
-2. Right-click the Host-Only adapter (`Ethernet 2`) -> **Properties**.
+2. Right-click the Host-Only adapter (`Ethernet`) -> **Properties**.
 3. Double-click **Internet Protocol Version 4 (TCP/IPv4)** and select **Use the following IP address**:
    * **IP address:** `192.168.56.20`
    * **Subnet mask:** `255.255.255.0`
