@@ -118,9 +118,10 @@ Verify both network paths before deploying Wazuh:
 3. **Host-Only Management & Wazuh Ports (`wazuh-server` UFW):**
    Restrict management access strictly to the Host-Only subnet (`192.168.56.0/24`):
    ```bash
-   sudo ufw allow from 192.168.56.0/24 to any port 22 proto tcp    # SSH from host
-   sudo ufw allow from 192.168.56.0/24 to any port 443 proto tcp   # Wazuh Dashboard
-   sudo ufw allow from 192.168.56.0/24 to any port 1514 proto tcp  # Wazuh Agent Logs
-   sudo ufw allow from 192.168.56.0/24 to any port 1515 proto tcp  # Wazuh Agent Enrollment
+   sudo ufw allow 22    # SSH from host
+   sudo ufw allow 443   # Wazuh Dashboard
+   sudo ufw allow 1514  # Wazuh Agent Logs
+   sudo ufw allow 1515  # Wazuh Agent Enrollment
+   sudo ufw allow 1517  # Wazuh Agent Enrollment, Event reporting and State synchronization, control messages, and file downloads 
    sudo ufw enable
    ```
