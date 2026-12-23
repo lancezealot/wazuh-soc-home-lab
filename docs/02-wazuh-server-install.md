@@ -65,6 +65,7 @@ Extract and view the credentials file:
 ```bash
 sudo tar -O -xvf wazuh-install-files.tar wazuh-install-files/wazuh-passwords.txt
 # Note: On Wazuh 5.x, credentials are stored in wazuh-install-files/credentials.env
+# Note: Use sudo su - if error is showing
 ```
 
 > **Security Tip:** Store the `admin` password in a local password manager and delete or restrict permissions on `wazuh-install-files.tar` (`chmod 600 wazuh-install-files.tar`). Never commit this archive to GitHub.
