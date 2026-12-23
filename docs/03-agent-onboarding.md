@@ -69,15 +69,9 @@ Get-WinEvent -LogName "Microsoft-Windows-Sysmon/Operational" -MaxEvents 3
 ### Step 1: Install & Register the Wazuh Agent
 1. SSH into `ubuntu-endpoint` (`ssh user@192.168.56.30`) and import the Wazuh GPG key and repository (or paste the exact command from **Deploy new agent** -> **Debian/Ubuntu** in the dashboard):
    ```bash
-   curl -s https://wazuh.com | gpg --no-default-keyring --keyring gnupg-ring:/usr/share/keyrings/wazuh.gpg --import && chmod 644 /usr/share/keyrings/wazuh.gpg
-   echo "deb [signed-by=/usr/share/keyrings/wazuh.gpg] https://wazuh.com stable main" | sudo tee /etc/apt/sources.list.d/wazuh.list
-   sudo apt update
+   sudo wget -qO /usr/share/keyrings/wazuh.asc https://packages.wazuh.com/key/GPG-KEY-WAZUH && sudo chmod 644 /usr/share/keyrings/wazuh.asc && wget https://packages.wazuh.com/production/5.x/apt/pool/main/w/wazuh-agent/wazuh-agent_5.0.0_amd64.deb && d=$(mktemp -d) && chmod 755 $d && echo "deb [signed-by=/usr/share/keyrings/wazuh.asc] https://packages.wazuh.com/production/5.x/apt stable main" > $d/wazuh.list && echo "Dir::Etc::SourceList \"$d/wazuh.list\"; Dir::Etc::SourceParts \"$d/lists\"; Dir::State::Lists \"$d/lists\"; Dir::Cache \"$d\";" > $d/apt.conf && sudo mkdir -m 755 $d/lists $d/lists/partial && sudo apt-get update -qq -c $d/apt.conf && echo "$(sudo apt-cache -c $d/apt.conf show wazuh-agent | awk -v f=/wazuh-agent_5.0.0_amd64.deb '/^Filename:/{x=substr($2,length($2)-length(f)+1)==f} /^$/{x=0} x&&/^SHA256:/{print $2}')  wazuh-agent_5.0.0_amd64.deb" | sha256sum -c --quiet && sudo rm -rf $d && sudo WAZUH_ENROLLMENT_TOKEN='eyJ2ZXIiOjEsImFkciI6IjE5Mi4xNjguNTYuMTAiLCJwaW4iOiJMTDdCdmNKOXM1TGhIcDRyZk1XZlpIWXZGUm1PLWtVandjc3Z1VzMyRDl3Iiwia2V5IjoicXdJQ2VUZDVJOEFzT2U0bV9GNW1JcTA0andJYVFtNnFIcmpkREZDbE13cyJ9' WAZUH_AGENT_NAME='Agent-Ubuntu' dpkg -i ./wazuh-agent_5.0.0_amd64.deb
    ```
-2. Install the agent pointing to `192.168.56.10`:
-   ```bash
-   sudo WAZUH_MANAGER="192.168.56.10" WAZUH_AGENT_NAME="ubuntu-endpoint" apt install -y wazuh-agent
-   ```
-3. Enable and start the agent service:
+2. Enable and start the agent service:
    ```bash
    sudo systemctl daemon-reload
    sudo systemctl enable wazuh-agent
